@@ -13,7 +13,7 @@ Having measured our reflexes, we now have to load those data into this script:
 # In this case, floats have been written using comma (,). Thus, we 
 # inform read.csv() that we want something else as a column separator
 # (anything would work in this case, besides comma).
-data <- read.csv('reflexes.csv', sep = ' ')
+data <- read.csv('reflexes.csv', sep = ' ', header = FALSE)
 # head() returns the first six rows of the data frame
 head(data)
 ```
@@ -21,7 +21,7 @@ head(data)
 Now, to compute the mean value of times, we can just first make our times a vector:
 
 ```{r}
-times <- data$X2.984
+times <- data$V1
 mean(times)
 ```
 
@@ -36,14 +36,14 @@ str(data)
 Indeed, R has treated everything as characters! To resolve this:
 
 ```{r}
-times <- as.numeric(data$X2.984)
+times <- as.numeric(data$V1)
 mean(times)
 ```
 
 Now, everything is NA! This is due to us using commas instead of dots, so we have to first fix all this:
 
 ```{r}
-times <- sub(',', '.', data$X2.984)
+times <- sub(',', '.', data$V1)
 str(times)
 ```
 
