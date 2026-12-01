@@ -1,0 +1,9 @@
+\frametitle{Box Plots}
+\begin{itemize}
+^^I^^I^^I^^I\item \textbf{Goal:} Compare a \textbf{continuous distribution across categorical groups}.
+^^I^^I^^I^^I\item \textbf{Anatomy:} Shows the median (center line), IQR (box), whiskers, and potential outliers.
+^^I^^I^^I^^I\item \textbf{Example (\texttt{mpg} by \texttt{cyl}):} Clearly illustrates how fuel efficiency drops as cylinder count increases.
+^^I^^I^^I\end{itemize}
+^^I^^I^^I\begin{lstlisting}[language=R]
+boxplot(mpg ~ cyl, data = mtcars, xlab = "Cylinders", ylab = "MPG")
+\end{lstlisting}

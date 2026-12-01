@@ -78,31 +78,69 @@
 	\end{frame}
 
 	\section{Describing Data}\label{sec:descriptive-statistics}
-	
+		
 	\sectionframe
 	
 	
-	\begin{frame}{Data About Cars}
-		
+	\begin{frame}[fragile]{Data About Cars}
+		\begin{itemize}
+			\item \textbf{Origin:} Extracted from the 1974 \textit{Motor Trend} US magazine.
+			\item \textbf{Dimensions:} 32 observations (car models) across 11 numeric variables.
+			\item \textbf{Key Variables:}
+			\begin{itemize}
+				\item Continuous: \texttt{mpg} (fuel efficiency), \texttt{hp} (horsepower), \texttt{wt} (weight in 1,000 lbs).
+				\item Categorical/Discrete: \texttt{cyl} (4, 6, or 8 cylinders), \texttt{am} (0 = automatic, 1 = manual).
+			\end{itemize}
+		\end{itemize}
+		\begin{lstlisting}[language=R]
+head(mtcars, 3) # Preview the first 3 rows
+\end{lstlisting}
 	\end{frame}
-
-
-	\begin{frame}{Summarising Data}
-		
+	
+	\begin{frame}[fragile]{Summarising Data}
+		\begin{itemize}
+			\item Before plotting, compute \textbf{summary statistics} to check scale, centre, and spread.
+			\item \textbf{Central Tendency:} Mean vs. Median (checking for skewness).
+			\item \textbf{Dispersion:} Minimum, maximum, interquartile range (IQR), and standard deviation.
+		\end{itemize}
+		\begin{lstlisting}[language=R]
+summary(mtcars[, c("mpg", "hp", "wt")])
+table(mtcars$cyl) # Frequency count for discrete variables
+\end{lstlisting}
 	\end{frame}
-
-	\begin{frame}{Data Distribution}
+	
+	\begin{frame}[fragile]{Data Distribution}
+		\begin{itemize}
+			\item \textbf{Goal:} Understand how a single continuous variable is spread across values.
+			\item \textbf{Visuals:} Histograms or density plots reveal modality and skewness.
+			\item \textbf{Example (\texttt{mpg}):} Most cars cluster around 15--22 mpg, with a slight right tail for high-efficiency compacts.
+		\end{itemize}
+		\begin{lstlisting}[language=R]
+hist(mtcars$mpg, main = "Distribution of MPG", xlab = "Miles Per Gallon")
+\end{lstlisting}
+		\end{frame}
 		
-	\end{frame}
-
-	\begin{frame}{Scatter plots}
+		\begin{frame}[fragile]{Scatter plots}
+			\begin{itemize}
+				\item \textbf{Goal:} Explore the relationship between \textbf{two continuous variables}.
+				\item \textbf{Example (\texttt{wt} vs. \texttt{mpg}):} Shows a strong negative correlation—heavier cars consume more fuel.
+				\item \textbf{Enhancement:} Color-code points by \texttt{cyl} to introduce a third dimension.
+			\end{itemize}
+			\begin{lstlisting}[language=R]
+plot(mtcars$wt, mtcars$mpg, xlab = "Weight (1000 lbs)", ylab = "MPG")
+\end{lstlisting}
+		\end{frame}
 		
-	\end{frame}
-
-
-	\begin{frame}{Box Plots}
-		
-	\end{frame}
+		\begin{frame}[fragile]{Box Plots}
+			\begin{itemize}
+				\item \textbf{Goal:} Compare a \textbf{continuous distribution across categorical groups}.
+				\item \textbf{Anatomy:} Shows the median (center line), IQR (box), whiskers, and potential outliers.
+				\item \textbf{Example (\texttt{mpg} by \texttt{cyl}):} Clearly illustrates how fuel efficiency drops as cylinder count increases.
+			\end{itemize}
+			\begin{lstlisting}[language=R]
+boxplot(mpg ~ cyl, data = mtcars, xlab = "Cylinders", ylab = "MPG")
+\end{lstlisting}
+		\end{frame}
 	
 	
 	\section{Exercises}\label{sec:exercises}
@@ -111,7 +149,13 @@
 	
 	
 	\begin{frame}{Data About Flowers}
-%		The iris dataset
+		Using the built-in \texttt{iris} dataset, complete the following tasks:
+		\begin{enumerate}
+			\item \textbf{Inspect \& Summarise:} Check the structure with \texttt{str(iris)} and compute summary statistics for \texttt{Sepal.Length}. How many observations belong to each \texttt{Species}?
+			\item \textbf{Distribution:} Plot a histogram of \texttt{Petal.Length}. Does it appear unimodal or bimodal?
+			\item \textbf{Scatter Plot:} Create a scatter plot of \texttt{Petal.Length} vs. \texttt{Petal.Width}, colouring the points by \texttt{Species}.
+			\item \textbf{Box Plot:} Compare \texttt{Sepal.Width} across the three \texttt{Species}. Which species has the highest median sepal width?
+		\end{enumerate}
 	\end{frame}
 	
 	
