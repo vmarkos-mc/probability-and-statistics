@@ -1,0 +1,22 @@
+---
+title: "Exploring Iris"
+author: "V. Markos"
+date: "2026-12-01"
+output: html_document
+---
+
+# First Question
+
+```{r}
+str(iris)
+```
+
+```{r}
+summary(iris$Sepal.Length)
+```
+
+To count observations per species:
+
+```{r}
+table(iris$Species)
+```
