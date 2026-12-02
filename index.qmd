@@ -1,15 +1,8 @@
 ---
-title: "Interactive Tutorial: Sigma ($\Sigma$) Notation"
+title: "Interactive Tutorial: Sigma Notation"
 author: "V. Markos"
 format: live-html
 ---
-
-```{r setup, include=FALSE}
-library(learnr)
-library(gradethis)
-gradethis_setup()
-knitr::opts_chunk\$set(echo = FALSE)
-```
 
 ## Part 1: Expanding and Evaluating Sums
 
