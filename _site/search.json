@@ -1,0 +1,37 @@
+[
+  {
+    "objectID": "index.html#part-1-expanding-and-evaluating-sums",
+    "href": "index.html#part-1-expanding-and-evaluating-sums",
+    "title": "Interactive Tutorial: Sigma (Σ) Notation",
+    "section": "Part 1: Expanding and Evaluating Sums",
+    "text": "Part 1: Expanding and Evaluating Sums\nCalculate the value of each sum by hand first, then click Run Code to verify your manual work.\n\n\\(\\sum_{i=1}^{5} i\\)\n\\(\\sum_{k=1}^{4} (2k + 1)\\)\n\\(\\sum_{j=0}^{3} 2^j\\)\n\\(\\sum_{n=1}^{4} (-1)^n \\cdot n\\)\n\\(\\sum_{m=2}^{5} \\frac{1}{m}\\)"
+  },
+  {
+    "objectID": "index.html#part-2-writing-series-in-sigma-notation",
+    "href": "index.html#part-2-writing-series-in-sigma-notation",
+    "title": "Interactive Tutorial: Sigma (Σ) Notation",
+    "section": "Part 2: Writing Series in Sigma Notation",
+    "text": "Part 2: Writing Series in Sigma Notation\nRewrite each finite series using sigma (\\(\\Sigma\\)) notation on paper, then translate your summation into R by defining the index vector i and passing the general term into sum(). Click Submit Answer on each exercise for automated feedback.\n\nExercise 6\nExpress \\(1 + 4 + 9 + 16 + 25\\) in sigma notation and compute its sum:\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nNoteHint\n\n\n\n\n\nEach term is a perfect square: \\(1^2 + 2^2 + 3^2 + 4^2 + 5^2\\). Set i &lt;- 1:5 and sum i^2.\n\n\n\n\n\n\n\n\n\nExercise 7\nExpress \\(3 + 6 + 9 + 12 + 15 + 18\\) in sigma notation and compute its sum:\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nNoteHint\n\n\n\n\n\nThese are the first 6 positive multiples of 3 (\\(3 \\times 1\\) through \\(3 \\times 6\\)). Set i &lt;- 1:6 and sum 3 * i.\n\n\n\n\n\n\n\n\n\nExercise 8\nExpress \\(\\frac{1}{2} + \\frac{2}{3} + \\frac{3}{4} + \\frac{4}{5}\\) in sigma notation and compute its sum:\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nNoteHint\n\n\n\n\n\nThere are 4 terms starting at \\(\\frac{1}{1+1} = \\frac{1}{2}\\) and ending at \\(\\frac{4}{4+1} = \\frac{4}{5}\\). Set i &lt;- 1:4 and sum i / (i + 1).\n\n\n\n\n\n\n\n\n\nExercise 9\nExpress \\(1 - \\frac{1}{2} + \\frac{1}{4} - \\frac{1}{8} + \\frac{1}{16}\\) in sigma notation and compute its sum:\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nNoteHint\n\n\n\n\n\nNotice the alternating signs and powers of \\(\\frac{1}{2}\\), starting with \\(\\left(-\\frac{1}{2}\\right)^0 = 1\\) up to \\(\\left(-\\frac{1}{2}\\right)^4 = \\frac{1}{16}\\). Set i &lt;- 0:4 and sum (-1/2)^i."
+  },
+  {
+    "objectID": "index.html#part-3-properties-of-summation",
+    "href": "index.html#part-3-properties-of-summation",
+    "title": "Interactive Tutorial: Sigma (Σ) Notation",
+    "section": "Part 3: Properties of Summation",
+    "text": "Part 3: Properties of Summation\nGiven that \\(\\sum_{i=1}^{10} a_i = 25\\) and \\(\\sum_{i=1}^{10} b_i = -4\\), evaluate the following expressions by hand using linearity properties:\n\n\\(\\sum_{i=1}^{10} 3a_i\\)\n\\(\\sum_{i=1}^{10} (a_i + b_i)\\)\n\\(\\sum_{i=1}^{10} (2a_i - 5b_i)\\)\n\\(\\sum_{i=1}^{10} (a_i + 4)\\)\n\n\n\nClick to reveal solutions\n\n\n10. \\(3 \\sum_{i=1}^{10} a_i = 3(25) = 75\\)\n11. \\(\\sum_{i=1}^{10} a_i + \\sum_{i=1}^{10} b_i = 25 + (-4) = 21\\)\n12. \\(2(25) - 5(-4) = 50 + 20 = 70\\)\n13. \\(\\sum_{i=1}^{10} a_i + \\sum_{i=1}^{10} 4 = 25 + (10 \\times 4) = 65\\)"
+  },
+  {
+    "objectID": "index.html#part-4-index-shifting",
+    "href": "index.html#part-4-index-shifting",
+    "title": "Interactive Tutorial: Sigma (Σ) Notation",
+    "section": "Part 4: Index Shifting",
+    "text": "Part 4: Index Shifting\nRewrite each sum so that the index starts at \\(k = 1\\) without changing the terms being added. Define k &lt;- 1:... and your shifted expression inside sum(), then click Submit Answer.\n\nExercise 14\nRewrite \\(\\sum_{i=0}^{4} (3i + 2)\\) starting at \\(k = 1\\):\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nNoteHint\n\n\n\n\n\nLet \\(k = i + 1\\), so \\(i = k - 1\\). When \\(i = 0\\), \\(k = 1\\); when \\(i = 4\\), \\(k = 5\\). Substitute \\((k - 1)\\) for \\(i\\): \\(3(k - 1) + 2 = 3k - 1\\).\n\n\n\n\n\n\n\n\n\nExercise 15\nRewrite \\(\\sum_{j=3}^{8} \\frac{1}{j - 2}\\) starting at \\(k = 1\\):\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nNoteHint\n\n\n\n\n\nLet \\(k = j - 2\\), so \\(j = k + 2\\). When \\(j = 3\\), \\(k = 1\\); when \\(j = 8\\), \\(k = 6\\). The denominator \\(j - 2\\) simplifies directly to \\(k\\).\n\n\n\n\n\n\n\n\n\nExercise 16\nRewrite \\(\\sum_{m=-2}^{3} 2^{m+2}\\) starting at \\(k = 1\\):\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nNoteHint\n\n\n\n\n\nTo shift \\(m = -2\\) up to \\(k = 1\\), set \\(k = m + 3\\) (so \\(m = k - 3\\)). When \\(m = 3\\), \\(k = 6\\), and the exponent becomes \\((k - 3) + 2 = k - 1\\)."
+  },
+  {
+    "objectID": "index.html#part-5-application-alternative-variance-formula",
+    "href": "index.html#part-5-application-alternative-variance-formula",
+    "title": "Interactive Tutorial: Sigma (Σ) Notation",
+    "section": "Part 5: Application — Alternative Variance Formula",
+    "text": "Part 5: Application — Alternative Variance Formula\nIn statistics, the sample variance \\(s^2\\) of \\(n\\) observations \\(x_1, x_2, \\dots, x_n\\) is defined using deviations from the sample mean \\(\\bar{x} = \\frac{1}{n}\\sum_{i=1}^{n} x_i\\):\n\\[s^2 = \\frac{1}{n-1} \\sum_{i=1}^{n} (x_i - \\bar{x})^2\\]\n\nExercise 17: Algebraic Proof & R Verification\nProve on paper using sigma properties that: \\[s^2 = \\frac{1}{n-1} \\left( \\sum_{i=1}^{n} x_i^2 - \\frac{1}{n}\\left(\\sum_{i=1}^{n} x_i\\right)^2 \\right)\\]\nThen implement the shortcut formula in R (using sum(x^2), sum(x), and n, without mean() or var()) and click Submit Answer.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nNoteHint\n\n\n\n\n\nSubtract (1 / n) * (sum(x))^2 from sum(x^2) inside the outer parentheses."
+  }
+]

@@ -1,12 +1,15 @@
 ---
-title: "Interactive Tutorial: Sigma Notation"
-author: "V. Markos"
+title: "Interactive Tutorial: Sigma (Σ) Notation"
 format: live-html
+engine: knitr
 ---
+
+{{< include ./_extensions/r-wasm/live/_knitr.qmd >}}
+{{< include ./_extensions/r-wasm/live/_gradethis.qmd >}}
 
 ## Part 1: Expanding and Evaluating Sums
 
-Calculate the value of each sum by hand first, then run the R code below to verify your manual work.
+Calculate the value of each sum by hand first, then click **Run Code** to verify your manual work.
 
 1. $\sum_{i=1}^{5} i$
 2. $\sum_{k=1}^{4} (2k + 1)$
@@ -15,6 +18,7 @@ Calculate the value of each sum by hand first, then run the R code below to veri
 5. $\sum_{m=2}^{5} \frac{1}{m}$
 
 ```{webr}
+#| exercise: part1
 i <- 1:5; sum(i)
 k <- 1:4; sum(2*k + 1)
 j <- 0:3; sum(2^j)
@@ -26,24 +30,106 @@ m <- 2:5; sum(1/m)
 
 ## Part 2: Writing Series in Sigma Notation
 
-Rewrite each finite series using sigma ($\Sigma$) notation. Complete the R code for **Exercise 8** ($\frac{1}{2} + \frac{2}{3} + \frac{3}{4} + \frac{4}{5}$) and click **Submit Answer** for automated feedback.
+Rewrite each finite series using sigma ($\Sigma$) notation on paper, then translate your summation into R by defining the index vector `i` and passing the general term into `sum()`. Click **Submit Answer** on each exercise for automated feedback.
+
+### Exercise 6
+Express **$1 + 4 + 9 + 16 + 25$** in sigma notation and compute its sum:
 
 ```{webr}
-# Define the index vector i and compute the sum for: 1/2 + 2/3 + 3/4 + 4/5
-i <- ___:___
-sum(___)
+#| exercise: ex6
+i <- ______
+sum(______)
 ```
 
-```{r part2-ex8-solution}
-i <- 1:4
-sum(i / (i + 1))
+::: {.hint exercise="ex6"}
+::: {.callout-note collapse="false"}
+### Hint
+Each term is a perfect square: $1^2 + 2^2 + 3^2 + 4^2 + 5^2$. Set `i <- 1:5` and sum `i^2`.
+:::
+:::
+
+```{webr}
+#| exercise: ex6
+#| check: true
+gradethis::grade_this({
+  pass_if_equal(55, "Correct! The series is \(\sum_{i=1}^5 i^2 = 55\).")
+  fail("Not quite. Check that `i` goes from 1 to 5 and each term is squared (`i^2`).")
+})
 ```
 
-```{r part2-ex8-check}
-grade_this({
-  pass_if_equal(163/60, "Spot on! Each term follows the pattern i / (i + 1) for i = 1 to 4.")
+### Exercise 7
+Express **$3 + 6 + 9 + 12 + 15 + 18$** in sigma notation and compute its sum:
+
+```{webr}
+#| exercise: ex7
+i <- ______
+sum(______)
+```
+
+::: {.hint exercise="ex7"}
+::: {.callout-note collapse="false"}
+### Hint
+These are the first 6 positive multiples of 3 ($3 \times 1$ through $3 \times 6$). Set `i <- 1:6` and sum `3 * i`.
+:::
+:::
+
+```{webr}
+#| exercise: ex7
+#| check: true
+gradethis::grade_this({
+  pass_if_equal(63, "Well done! That is \(\sum_{i=1}^6 3i = 63\).")
+  fail("Check the number of terms (there are 6) and multiply the index `i` by 3.")
+})
+```
+
+### Exercise 8
+Express **$\frac{1}{2} + \frac{2}{3} + \frac{3}{4} + \frac{4}{5}$** in sigma notation and compute its sum:
+
+```{webr}
+#| exercise: ex8
+i <- ______
+sum(______)
+```
+
+::: {.hint exercise="ex8"}
+::: {.callout-note collapse="false"}
+### Hint
+There are 4 terms starting at $\frac{1}{1+1} = \frac{1}{2}$ and ending at $\frac{4}{4+1} = \frac{4}{5}$. Set `i <- 1:4` and sum `i / (i + 1)`.
+:::
+:::
+
+```{webr}
+#| exercise: ex8
+#| check: true
+gradethis::grade_this({
+  pass_if_equal(163/60, "Spot on! Each term follows \(\frac{i}{i+1}\) for \(i = 1\) to \(4\).")
   fail_if_equal(1 + 1/2 + 2/3 + 3/4, "Check your bounds: the series starts at 1/2 (i = 1) and ends at 4/5 (i = 4).")
-  fail("Not quite. Make sure i runs from 1 to 4 and each term is i / (i + 1).")
+  fail("Not quite. Make sure `i` runs from 1 to 4 and each term is `i / (i + 1)`.")
+})
+```
+
+### Exercise 9
+Express **$1 - \frac{1}{2} + \frac{1}{4} - \frac{1}{8} + \frac{1}{16}$** in sigma notation and compute its sum:
+
+```{webr}
+#| exercise: ex9
+i <- ______
+sum(______)
+```
+
+::: {.hint exercise="ex9"}
+::: {.callout-note collapse="false"}
+### Hint
+Notice the alternating signs and powers of $\frac{1}{2}$, starting with $\left(-\frac{1}{2}\right)^0 = 1$ up to $\left(-\frac{1}{2}\right)^4 = \frac{1}{16}$. Set `i <- 0:4` and sum `(-1/2)^i`.
+:::
+:::
+
+```{webr}
+#| exercise: ex9
+#| check: true
+gradethis::grade_this({
+  pass_if_equal(11/16, "Great work! Using 0-based indexing gives \(\sum_{i=0}^4 (-1/2)^i = 11/16\).")
+  fail("Check that you have 5 alternating terms starting at 1 and ending at +1/16.")
 })
 ```
 
@@ -51,82 +137,153 @@ grade_this({
 
 ## Part 3: Properties of Summation
 
-Given $\sum_{i=1}^{10} a_i = 25$ and $\sum_{i=1}^{10} b_i = -4$:
+Given that $\sum_{i=1}^{10} a_i = 25$ and $\sum_{i=1}^{10} b_i = -4$, evaluate the following expressions by hand using linearity properties:
 
-```{r part3-quiz}
-quiz(
-  question("What is the value of \(\sum_{i=1}^{10} (2a_i - 5b_i)\)?",
-    answer("30", message = "Watch the double negative when subtracting 5 * (-4)."),
-    answer("70", correct = TRUE),
-    answer("46", message = "Make sure you multiply b_i by -5, not +5."),
-    allow_retry = TRUE
-  ),
-  question("What is the value of \(\sum_{i=1}^{10} (a_i + 4)\)?",
-    answer("29", message = "Remember that the constant 4 is added 10 times."),
-    answer("65", correct = TRUE),
-    answer("100", message = "Only the constant 4 is multiplied by 10, not the sum of a_i."),
-    allow_retry = TRUE
-  )
-)
-```
+10. $\sum_{i=1}^{10} 3a_i$
+11. $\sum_{i=1}^{10} (a_i + b_i)$
+12. $\sum_{i=1}^{10} (2a_i - 5b_i)$
+13. $\sum_{i=1}^{10} (a_i + 4)$
+
+<details>
+<summary><strong>Click to reveal solutions</strong></summary>
+
+* **10.** $3 \sum_{i=1}^{10} a_i = 3(25) = 75$
+* **11.** $\sum_{i=1}^{10} a_i + \sum_{i=1}^{10} b_i = 25 + (-4) = 21$
+* **12.** $2(25) - 5(-4) = 50 + 20 = 70$
+* **13.** $\sum_{i=1}^{10} a_i + \sum_{i=1}^{10} 4 = 25 + (10 \times 4) = 65$
+
+</details>
 
 ---
 
 ## Part 4: Index Shifting
 
-Rewrite $\sum_{i=0}^{4} (3i + 2)$ so that the index starts at **$k = 1$** without changing the terms being added. Enter your shifted sum below and click **Submit Answer**.
+Rewrite each sum so that the index starts at **$k = 1$** without changing the terms being added. Define `k <- 1:...` and your shifted expression inside `sum()`, then click **Submit Answer**.
+
+### Exercise 14
+Rewrite **$\sum_{i=0}^{4} (3i + 2)$** starting at $k = 1$:
 
 ```{webr}
-# Rewrite sum_{i=0}^4 (3i + 2) starting at k = 1
+#| exercise: ex14
 k <- 1:___
-sum(___)
+sum(______)
 ```
 
-```{r part4-ex14-solution}
-k <- 1:5
-sum(3*k - 1)
-```
+::: {.hint exercise="ex14"}
+::: {.callout-note collapse="false"}
+### Hint
+Let $k = i + 1$, so $i = k - 1$. When $i = 0$, $k = 1$; when $i = 4$, $k = 5$. Substitute $(k - 1)$ for $i$: $3(k - 1) + 2 = 3k - 1$.
+:::
+:::
 
-```{r part4-ex14-check}
-grade_this({
+```{webr}
+#| exercise: ex14
+#| check: true
+gradethis::grade_this({
   if (!exists("k", envir = .envir_result) || !identical(.envir_result\$k, 1:5)) {
-    fail("Check your index vector k: since i goes from 0 to 4 (5 terms), k should go from 1 to 5.")
+    fail("Check your index vector `k`: since `i` goes from 0 to 4 (5 terms), `k` should be `1:5`.")
   }
   pass_if_equal(40, "Great job! Substituting i = k - 1 gives 3(k - 1) + 2 = 3k - 1, summing to 40.")
-  fail("Your index k = 1:5 is right, so check the algebra inside sum(). Remember i = k - 1.")
+  fail("Your index `k = 1:5` is right, so check the algebra inside `sum()`. Remember i = k - 1.")
+})
+```
+
+### Exercise 15
+Rewrite **$\sum_{j=3}^{8} \frac{1}{j - 2}$** starting at $k = 1$:
+
+```{webr}
+#| exercise: ex15
+k <- 1:___
+sum(______)
+```
+
+::: {.hint exercise="ex15"}
+::: {.callout-note collapse="false"}
+### Hint
+Let $k = j - 2$, so $j = k + 2$. When $j = 3$, $k = 1$; when $j = 8$, $k = 6$. The denominator $j - 2$ simplifies directly to $k$.
+:::
+:::
+
+```{webr}
+#| exercise: ex15
+#| check: true
+gradethis::grade_this({
+  if (!exists("k", envir = .envir_result) || !identical(.envir_result\$k, 1:6)) {
+    fail("Check your index vector `k`: from j = 3 to 8 there are 6 terms, so `k` should be `1:6`.")
+  }
+  pass_if_equal(49/20, "Spot on! Shifting by 2 turns the sum into \(\sum_{k=1}^6 \frac{1}{k} = 2.45\).")
+  fail("Your index `k = 1:6` is right. Since k = j - 2, check your simplified fraction inside `sum()`.")
+})
+```
+
+### Exercise 16
+Rewrite **$\sum_{m=-2}^{3} 2^{m+2}$** starting at $k = 1$:
+
+```{webr}
+#| exercise: ex16
+k <- 1:___
+sum(______)
+```
+
+::: {.hint exercise="ex16"}
+::: {.callout-note collapse="false"}
+### Hint
+To shift $m = -2$ up to $k = 1$, set $k = m + 3$ (so $m = k - 3$). When $m = 3$, $k = 6$, and the exponent becomes $(k - 3) + 2 = k - 1$.
+:::
+:::
+
+```{webr}
+#| exercise: ex16
+#| check: true
+gradethis::grade_this({
+  if (!exists("k", envir = .envir_result) || !identical(.envir_result\$k, 1:6)) {
+    fail("Check your index vector `k`: from m = -2 to 3 there are 6 terms, so `k` should be `1:6`.")
+  }
+  pass_if_equal(63, "Excellent! The shifted sum is \(\sum_{k=1}^6 2^{k-1} = 1 + 2 + 4 + 8 + 16 + 32 = 63\).")
+  fail("Your index `k = 1:6` is right. Substitute m = k - 3 into the exponent m + 2.")
 })
 ```
 
 ---
 
-## Part 5: Alternative Variance Formula
+## Part 5: Application — Alternative Variance Formula
 
-Prove on paper that:
-$$s^2 = \frac{1}{n-1} \sum_{i=1}^{n} (x_i - \bar{x})^2 = \frac{1}{n-1} \left( \sum_{i=1}^{n} x_i^2 - \frac{1}{n}\left(\sum_{i=1}^{n} x_i\right)^2 \right)$$
+In statistics, the sample variance $s^2$ of $n$ observations $x_1, x_2, \dots, x_n$ is defined using deviations from the sample mean $\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i$:
 
-Then implement the **shortcut formula** in R (without using `mean()` or `var()`) and click **Submit Answer**.
+$$s^2 = \frac{1}{n-1} \sum_{i=1}^{n} (x_i - \bar{x})^2$$
+
+### Exercise 17: Algebraic Proof & R Verification
+Prove on paper using sigma properties that:
+$$s^2 = \frac{1}{n-1} \left( \sum_{i=1}^{n} x_i^2 - \frac{1}{n}\left(\sum_{i=1}^{n} x_i\right)^2 \right)$$
+
+Then implement the **shortcut formula** in R (using `sum(x^2)`, `sum(x)`, and `n`, without `mean()` or `var()`) and click **Submit Answer**.
 
 ```{webr}
+#| exercise: ex17
+#| setup: true
 set.seed(42)
 x <- rnorm(15, mean = 10, sd = 3)
 n <- length(x)
+```
 
+```{webr}
+#| exercise: ex17
 # Complete the shortcut variance formula using sum(x^2), sum(x), and n:
-var_shortcut <- (1 / (n - 1)) * ( sum(x^2) - ___ )
+var_shortcut <- (1 / (n - 1)) * ( sum(x^2) - ______ )
 var_shortcut
 ```
 
-```{r part5-ex17-solution}
-set.seed(42)
-x <- rnorm(15, mean = 10, sd = 3)
-n <- length(x)
+::: {.hint exercise="ex17"}
+::: {.callout-note collapse="false"}
+### Hint
+Subtract `(1 / n) * (sum(x))^2` from `sum(x^2)` inside the outer parentheses.
+:::
+:::
 
-var_shortcut <- (1 / (n - 1)) * ( sum(x^2) - (1 / n) * (sum(x))^2 )
-var_shortcut
-```
-
-```{r part5-ex17-check}
-grade_this({
+```{webr}
+#| exercise: ex17
+#| check: true
+gradethis::grade_this({
   if (grepl("mean\\(|var\\(|sd\\(", .user_code)) {
     fail("Avoid using mean(), var(), or sd()—use sum(x) and n to test the algebraic shortcut!")
   }
@@ -135,3 +292,4 @@ grade_this({
   fail("Not quite. Check that you divided (sum(x))^2 by n before subtracting from sum(x^2).")
 })
 ```
+
