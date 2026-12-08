@@ -1,0 +1,188 @@
+---
+title: "Statistics: An Introduction using R — Week 03 Lab"
+subtitle: "Lab 03 - Answer Key"
+author: "Vassilis Markos"
+fontfamily: bera
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    theme: flatly
+  pdf_document:
+    toc: true
+---
+
+
+# Lab Objectives
+
+In our previous sessions, we explored measures of central tendency and dispersion (Week 01) and visualised the `mtcars` and `iris` datasets (Week 02). In this lab, you will practice:
+
+1. **Inspecting and manipulating data frames** (subsetting rows/columns, creating new variables, and handling missing values).
+2. **Computing descriptive statistics** (mean, median, variance, standard deviation, IQR, and frequency tables).
+3. **Visualising distributions and relationships** using histograms, bar plots, box plots, and scatter plots.
+4. **Measuring linear relationships** using covariance and correlation.
+
+
+# Part 1: Exploring & Handling the Data Frame
+
+We will work with R's built-in `airquality` dataset, which contains daily air quality measurements in New York from May to September 1973.
+
+### Task 1.1: Initial Inspection
+Run the following commands to inspect the structure, dimensions, and first few rows of the dataset.
+
+```{r inspect}
+# Summarise data in various ways
+str(airquality) # This also prints numbers of obs. / vars
+```
+Judging from the above, there are 153 observations, each of 6 variables.
+
+Next, to check about continuous and discrete / categorical variables:
+
+* Month / Day are categorical (of ordinal range).
+* The rest can be thought of as continuous, even, if, e.g., Ozone is measured in integer units. However, given the ppb (particles per billion) granularity, you might treat it as a continuous variable.
+  - However, strictly speaking, you can consider discrete-valued ones as discrete and `num` as continuous.
+
+```{r}
+head(airquality)
+```
+
+In general, NAs are "bad" because they are ignored by summary statistics in R, so you might end up with misleading values, especially if one column contains a lot more NAs than others.
+
+
+**Questions:**
+1. How many observations and variables are in `airquality`?
+2. Which variables are continuous, and which represent discrete/categorical time information?
+3. Notice the `NA` values in `Ozone` and `Solar.R`. Why is it important to identify `NA`s before running summary functions in R?
+
+### Task 1.2: Subsetting & Creating Variables
+Practice indexing and manipulating columns within the data frame:
+
+```{r manipulate}
+# 1. Extract the first 10 rows for only Ozone and Temp
+airquality[1:10, c('Ozone', 'Temp')]
+# General syntax: dataframe[rows-range, colnames]
+
+# 2. Subset all observations recorded in July (Month == 7)
+airquality[airquality$Month == 7, ]
+
+# 3. Create a new column converting Temperature from Fahrenheit to Celsius
+# C = (F - 32) * 5 / 9
+temp_F <- airquality$Temp
+temp_C <- (temp_F - 32) * 5 / 9
+airquality$Temp_C <- temp_C
+str(airquality)
+```
+
+
+
+# Part 2: Descriptive Statistics
+
+Recall from Week 01 that the sample mean $\bar{x}$ and sample variance $s^2$ are defined as:
+$$\bar{x} = \frac{1}{n}\sum_{i=1}^n x_i, \qquad s^2 = \frac{1}{n-1}\sum_{i=1}^n (x_i - \bar{x})^2$$
+
+### Task 2.1: Central Tendency & Dispersion
+Compute summary statistics for `Ozone`, `Wind`, and `Temp_C`. Notice the use of `na.rm = TRUE` to ignore missing values.
+
+```{r}
+# Just to check where we have NAs
+colSums(is.na(airquality))
+```
+
+```{r summary-stats}
+cols <- c('Ozone', 'Wind', 'Temp_C')
+# Summary statistics for Ozone, Wind, Temp_C
+summary(airquality[, cols], na.rm = TRUE)
+
+# SD for the columns of our interest
+for (c in cols) {
+  print(paste('SD for', c, ':', sd(airquality[, c], na.rm = TRUE)))
+}
+
+# IQR for the columns of our interest
+for (c in cols) {
+  print(paste('IQR for', c, ':', IQR(airquality[, c], na.rm = TRUE)))
+}
+```
+
+**Questions:**
+1. Compare the **mean** and **median** of `Ozone`. What does the difference tell you about the skewness of `Ozone`?
+2. Which measure of central tendency and dispersion (Mean/SD vs. Median/IQR) is more appropriate for `Ozone`, and why?
+
+
+As for Ozone skewness, since the median is less than the mean,
+we have *positive skew*. This can also be reflected by a histogram:
+
+```{r}
+hist(airquality$Ozone)
+```
+
+
+# Part 3: Visualising Data
+
+### Task 3.1: Histograms (Single Continuous Variable)
+Plot a histogram of `Ozone` and `Temp_C` to examine their distributions.
+
+```{r histograms, fig.width=9, fig.height=4}
+# You code goes here...
+```
+
+**Question:** Describe the modality and skewness of both histograms. Does the `Ozone` histogram confirm your answer from Task 2.1?
+
+### Task 3.2: Bar Plots (Categorical / Discrete Counts)
+Bar plots visualise frequency counts of discrete or categorical variables using `table()`.
+
+```{r barplot}
+# Frequency of observations per month
+
+```
+
+**Challenge:** Create a bar plot showing the count of days where `Temp_C > 25` vs. `Temp_C <= 25` (Hint: use `table(airquality$Temp_C > 25)`).
+
+### Task 3.3: Box Plots (Continuous Across Categorical Groups)
+Compare temperature and ozone levels across the five months.
+
+```{r boxplot}
+# Boxplots are your friends! ;)
+```
+
+**Questions:**
+1. Which month has the highest median temperature?
+2. Which month shows the greatest interquartile range (spread of the middle 50% of days)?
+3. Create a second box plot for `Ozone ~ Month`. Are there any outliers?
+
+
+
+# Part 4: Scatter Plots & Correlation
+
+### Task 4.1: Scatter Plots
+Explore the relationship between temperature (`Temp_C`) and ozone concentration (`Ozone`), colour-coding points by `Month`.
+
+```{r scatterplot}
+# Use a scatterplot here...
+```
+
+### Task 4.2: Computing Correlation
+Quantify the linear relationship between variables using Pearson's correlation coefficient ($r$).
+
+```{r correlation}
+# Pairwise correlation between Temp_C and Ozone
+
+
+# Correlation between Wind and Ozone
+
+
+# Correlation matrix across all continuous variables
+
+```
+
+**Questions:**
+1. Interpret the direction and strength of the correlation between `Temp_C` and `Ozone`, and between `Wind` and `Ozone`.
+2. Looking at the correlation matrix, which pair of variables has the strongest linear relationship?
+
+
+# Wrap-Up Challenge (Independent Exercise)
+
+Using the `airquality` data frame:
+1. Create a subset containing only days with **low wind** (`Wind < 8`).
+2. Compute the mean and standard deviation of `Ozone` for those low-wind days, and compare them to the overall dataset.
+3. Produce a scatter plot of `Wind` vs. `Ozone` with appropriate axis labels and a title.

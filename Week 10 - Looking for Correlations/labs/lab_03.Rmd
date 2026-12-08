@@ -4,12 +4,12 @@ subtitle: "Data Frames, Descriptive Statistics, Visualisations & Correlation"
 author: "Vassilis Markos"
 fontfamily: bera
 output:
-  pdf_document:
-    toc: true
   html_document:
     toc: true
     toc_float: true
     theme: flatly
+  pdf_document:
+    toc: true
 ---
 
 
