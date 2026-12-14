@@ -1,0 +1,199 @@
+---
+title: "Statistics: An Introduction using R — Week 04 Lab"
+subtitle: "Simple Linear Regression & Goodness of Fit"
+author: "Vassilis Markos"
+date: "2026-12-14"
+output: 
+  pdf_document:
+    toc: true
+  html_document:
+    toc: true
+    toc_depth: 2
+    number_sections: false
+---
+
+# Lab Objectives
+
+In our previous sessions, we explored descriptive statistics (Week 01), visualised distributions and relationships (Week 02), and quantified linear associations using covariance and Pearson's correlation coefficient $r$ (Week 03). In this lab, you will practice:
+
+1. **Formulating and fitting** a simple linear regression model using R's `lm()` function.
+2. **Interpreting** estimated model parameters (intercept $\hat{\beta}_0$ and slope $\hat{\beta}_1$) in real-world units.
+3. **Visualising** the line of best fit and inspecting residuals.
+4. **Evaluating** model performance using the coefficient of determination ($R^2$) and connecting it to correlation ($r$).
+5. **Making predictions** using `predict()` while recognising the limits of extrapolation.
+
+
+# Part 1: Revisiting the Relationship (`mpg` vs. `wt`)
+
+We return to R's built-in `mtcars` dataset, which contains fuel consumption and design specifications for 32 automobiles (1973–74 models).
+
+## Task 1.1: Visual & Numerical Recap
+
+Before fitting a line, let us review the linear relationship between car weight (`wt`, in 1,000 lbs) and fuel efficiency (`mpg`, in miles per gallon).
+
+```{r}
+# 1. Compute Pearson's correlation coefficient between wt and mpg
+cor(mtcars$wt, mtcars$mpg)
+
+# 2. Plot mpg against wt (reuse your styling from Week 02!)
+plot(
+  mtcars$wt, mtcars$mpg,
+  pch = 19,
+  col = "steelblue",
+  xlab = "Car Weight (1,000 lbs)",
+  ylab = "Fuel Efficiency (MPG)",
+  main = "Fuel Efficiency vs. Vehicle Weight"
+)
+grid()
+```
+
+**Questions:**
+1. Based on the correlation value and the scatter plot, does a linear model seem appropriate for describing how `mpg` changes with `wt`?
+2. Which variable is the **predictor (explanatory)** variable $x$, and which is the **response (dependent)** variable $y$?
+
+
+# Part 2: Fitting & Interpreting the Regression Model
+
+Recall that a simple linear regression model assumes the relationship:
+$$y_i = \beta_0 + \beta_1 x_i + \varepsilon_i$$
+
+Using **Ordinary Least Squares (OLS)**, we find estimates $\hat{\beta}_0$ (intercept) and $\hat{\beta}_1$ (slope) that minimise the sum of squared residuals:
+$$\text{SSR} = \sum_{i=1}^{n} e_i^2 = \sum_{i=1}^{n} (y_i - \hat{y}_i)^2$$
+
+## Task 2.1: Fitting the Model with `lm()`
+
+In R, linear models are fitted using the formula syntax `response ~ predictor`.
+
+```{r}
+# Fit the simple linear regression model
+model <- lm(mpg ~ wt, data = mtcars)
+
+# Inspect the estimated coefficients
+coef(model)
+```
+
+## Task 2.2: Overlaying the Line of Best Fit
+
+Add the fitted regression line to your scatter plot using `abline()`.
+
+```{r}
+# Re-plot the scatter plot and add the regression line
+plot(
+  mtcars$wt, mtcars$mpg,
+  pch = 19,
+  col = "steelblue",
+  xlab = "Car Weight (1,000 lbs)",
+  ylab = "Fuel Efficiency (MPG)",
+  main = "Simple Linear Regression: MPG ~ Weight"
+)
+grid()
+
+# Add the fitted OLS line
+# Fill in your code here...
+```
+
+**Questions:**
+1. Write down the explicit fitted equation in the form $\widehat{\text{mpg}} = \hat{\beta}_0 + \hat{\beta}_1 \cdot \text{wt}$.
+2. **Slope ($\hat{\beta}_1$):** What happens to expected fuel efficiency when a car's weight increases by $1{,}000\text{ lbs}$ ($1$ unit of `wt`)? What if weight increases by $500\text{ lbs}$?
+3. **Intercept ($\hat{\beta}_0$):** What is the literal mathematical interpretation of $\hat{\beta}_0$? Does this value make physical sense for a car? Explain why or why not.
+
+
+# Part 3: Residuals & Goodness of Fit
+
+Once a model is fitted, each observation has a **fitted value** $\hat{y}_i$ on the line and a **residual** $e_i = y_i - \hat{y}_i$ representing the vertical distance between the actual data point and the line.
+
+## Task 3.1: Exploring Fitted Values and Residuals
+
+```{r}
+# Extract fitted values and residuals
+fitted_vals <- fitted(model)
+res_vals <- residuals(model)
+
+# Combine actual, fitted, and residual values for the first 6 cars
+head(data.frame(
+  Car = rownames(mtcars),
+  Actual_MPG = mtcars$mpg,
+  Fitted_MPG = round(fitted_vals, 2),
+  Residual = round(res_vals, 2)
+))
+
+# Check the sum and mean of the residuals
+sum(res_vals)
+mean(res_vals)
+```
+
+**Questions:**
+1. Look at the first 6 cars. Which car performs *better* than the model predicts (positive residual), and which performs *worse* (negative residual)?
+2. Why is `sum(res_vals)` virtually equal to zero (up to floating-point rounding error)?
+
+## Task 3.2: Residual Plot & Coefficient of Determination ($R^2$)
+
+To check whether a straight line captures the pattern well without systematic curve errors, we plot the residuals against the fitted values. We also examine $R^2$, which tells us the proportion of variance in `mpg` explained by `wt`.
+
+```{r}
+# 1. Residual plot
+plot(
+  fitted_vals, res_vals,
+  pch = 19,
+  col = "darkred",
+  xlab = "Fitted Values (MPG)",
+  ylab = "Residuals",
+  main = "Residuals vs. Fitted Values"
+)
+abline(h = 0, lty = 2, lwd = 2)
+grid()
+
+# 2. Inspect the full model summary (focus on R-squared for now)
+summary(model)
+
+# 3. Compare R-squared with Pearson's r squared
+r <- cor(mtcars$wt, mtcars$mpg)
+r^2
+summary(model)$r.squared
+```
+
+**Questions:**
+1. In the residual plot, do the points scatter roughly randomly around the horizontal zero line, or do you notice a strong U-shaped curve? *(Hint: Look closely at very light and very heavy cars).*
+2. Verify numerically that $R^2 = r^2$ in simple linear regression. How do you interpret the value of $R^2$ as a percentage?
+
+---
+
+# Part 4: Prediction & Extrapolation
+
+We can use our fitted model to predict the fuel efficiency of new cars given their weight using the `predict()` function.
+
+## Task 4.1: Predicting New Observations
+
+```{r}
+# Create a new data frame with the exact same column name ('wt')
+new_cars <- data.frame(wt = c(2.5, 3.5, 6.0))
+
+# Predict MPG for these weights
+predict(model, newdata = new_cars)
+```
+
+**Questions:**
+1. What is the predicted `mpg` for a car weighing $2{,}500\text{ lbs}$ (`wt = 2.5`) and $3{,}500\text{ lbs}$ (`wt = 3.5`)?
+2. Check `range(mtcars$wt)`. Why should we be cautious about trusting the prediction for `wt = 6.0` ($6{,}000\text{ lbs}$)? What happens if we plug in `wt = 10.0`?
+
+---
+
+# Wrap-Up Challenge (Independent Exercise)
+
+Repeat a concise regression analysis using **horsepower (`hp`)** as the predictor for **fuel efficiency (`mpg`)** in `mtcars`:
+
+1. Fit a linear model `model_hp <- lm(mpg ~ hp, data = mtcars)` and write down its fitted equation.
+2. Plot `mpg` vs. `hp` and overlay the fitted regression line.
+3. Compute $R^2$ for `model_hp`. Comparing $R^2$ values, which single variable is a better linear predictor of fuel efficiency: **weight (`wt`)** or **horsepower (`hp`)**?
+
+---
+
+# Homework Preview (Next Session)
+
+Using R's built-in `airquality` dataset from Week 03 (with `Temp_C` created in Celsius):
+
+1. Fit a simple linear regression model predicting `Ozone` from `Temp_C` (`lm(Ozone ~ Temp_C, data = airquality)`). *(Note how `lm()` automatically handles `NA` values!)*
+2. Plot `Ozone` against `Temp_C`, overlay the regression line, and interpret the slope $\hat{\beta}_1$ in plain language.
+3. Report $R^2$ and compare it with your correlation result from Week 03.
+4. Predict the expected `Ozone` level on a day with a temperature of $25^\circ\text{C}$ and $30^\circ\text{C}$.
+

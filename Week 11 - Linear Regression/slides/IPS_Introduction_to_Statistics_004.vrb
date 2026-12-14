@@ -1,0 +1,14 @@
+\frametitle{Fitting a Model in R (\texttt {mtcars})}
+\begin{lstlisting}[language=R]
+model <- lm(mpg \textasciitilde{} wt, data = mtcars)
+coef(model)
+\end{lstlisting}
+^^I^^I\vspace{0.3cm}
+^^I^^IOutput gives $\hat{\beta}_0 \approx 37.29$ and $\hat{\beta}_1 \approx -5.34$:
+^^I^^I\[
+^^I^^I\widehat{\text{mpg}} = 37.29 - 5.34 \cdot \text{wt}
+^^I^^I\]
+^^I^^I\begin{itemize}
+^^I^^I^^I\item \textbf{Slope ($\hat{\beta}_1 = -5.34$):} For every additional $1{,}000\text{ lbs}$ in weight, expected fuel efficiency drops by $5.34\text{ mpg}$.
+^^I^^I^^I\item \textbf{Intercept ($\hat{\beta}_0 = 37.29$):} Expected fuel efficiency for a car weighing $0\text{ lbs}$ (mathematically necessary anchor, physically meaningless).
+^^I^^I\end{itemize}

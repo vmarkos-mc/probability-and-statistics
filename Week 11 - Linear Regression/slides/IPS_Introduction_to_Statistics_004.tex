@@ -1,0 +1,229 @@
+% !TeX TS-program = xelatex
+\documentclass[aspectratio=169, 12pt, xcolor=table]{beamer}
+\usefonttheme{professionalfonts}
+\usefonttheme{serif}
+\usepackage[T1]{fontenc}
+\usepackage{fontspec-xetex}
+
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{subcaption}
+
+\usepackage{siunitx-v2}
+
+\setmainfont{Lato}
+
+%\PassOptionsToPackage[more=table]{xcolor}
+
+% Local configuration
+\renewcommand{\figurename}{}
+\DeclareCaptionFormat{custom}
+{%
+	\tiny #3
+}
+\captionsetup{format=custom}
+
+% Title stuff
+\title{Statistics}
+\subtitle{An Introduction using R}
+\date{Week 04}
+\author{Vassilis Markos, Mediterranean College}
+
+\usetheme{streamline}
+%\usepackage{/theme/beamerthemestreamline}
+
+% Local Commands
+\newcommand{\ohref}[1]{\href{#1}{\texttt{#1}}}
+\def\sms#1{\smsgo#1\relax}
+\def\smsgo#1.#2\relax{#1.{\scriptsize #2}}
+
+\newcommand{\abs}[1]{{\left|{#1}\right|}}
+
+% Code listings
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+	backgroundcolor=\color{backcolour},   
+	commentstyle=\color{codegreen},
+	keywordstyle=\color{magenta},
+	numberstyle=\tiny\color{codegray},
+	stringstyle=\color{codepurple},
+	basicstyle=\ttfamily\footnotesize,
+	breakatwhitespace=false,         
+	breaklines=true,                 
+	captionpos=b,                    
+	keepspaces=true,                 
+	numbers=left,                    
+	numbersep=5pt,                  
+	showspaces=false,                
+	showstringspaces=false,
+	showtabs=false,                  
+	tabsize=2
+}
+
+\lstset{style=mystyle}
+
+\begin{document}
+	
+	\begin{frame}
+		\titlepage
+	\end{frame}
+	
+	\begin{frame}{Contents}
+		\tableofcontents
+	\end{frame}
+		
+	% --- Section 1 ---
+	\section{From Correlation to Prediction}
+	
+	% --- Slide 3: Motivation ---
+	\begin{frame}{Why Go Beyond Correlation?}
+		\begin{itemize}
+			\item In Week 03, we measured linear association using \textbf{Pearson's $r$}:
+			\begin{itemize}
+				\item Tells us \textit{direction} ($+$ or $-$) and \textit{strength} ($-1 \le r \le 1$).
+				\item Symmetric: $\text{cor}(x, y) = \text{cor}(y, x)$.
+			\end{itemize}
+			\pause
+			\item \textbf{Limitation:} Correlation does not give us a rule to \alert{predict} $y$ when we observe a new $x$.
+			\pause
+			\item \textbf{Goal of Regression:} Model how a \textbf{response variable} ($y$) changes on average as a function of an \textbf{explanatory variable} ($x$).
+		\end{itemize}
+	\end{frame}
+	
+	% --- Section 2 ---
+	\section{The Simple Linear Regression Model}
+	
+	% --- Slide 4: Model Formulation ---
+	\begin{frame}{The Linear Model Equation}
+		We assume each observation $(x_i, y_i)$ follows a straight line plus random noise:
+		\[
+		y_i = \beta_0 + \beta_1 x_i + \varepsilon_i, \quad i = 1, \dots, n
+		\]
+		\begin{itemize}
+			\item $y_i$: \textbf{Response} (dependent) variable (e.g., \texttt{mpg}).
+			\item $x_i$: \textbf{Predictor} (explanatory) variable (e.g., \texttt{wt}).
+			\item $\beta_0$: True population \textbf{intercept} (value of $y$ when $x = 0$).
+			\item $\beta_1$: True population \textbf{slope} (change in $y$ per unit increase in $x$).
+			\item $\varepsilon_i$: Unobserved \textbf{error term} (random variation around the line).
+		\end{itemize}
+	\end{frame}
+	
+	% --- Slide 5: Fitted Line & Residuals ---
+	\begin{frame}{Fitted Values and Residuals}
+		Since $\beta_0$ and $\beta_1$ are unknown, we estimate them from our sample as $\hat{\beta}_0$ and $\hat{\beta}_1$:
+		\[
+		\hat{y}_i = \hat{\beta}_0 + \hat{\beta}_1 x_i
+		\]
+		\begin{itemize}
+			\item $\hat{y}_i$ is the \textbf{fitted (predicted) value} on the line for observation $i$.
+			\pause
+			\item The vertical gap between actual and predicted values is the \textbf{residual}:
+			\[
+			e_i = y_i - \hat{y}_i
+			\]
+			\item $e_i > 0$: Data point lies \textit{above} the line (model under-predicts).
+			\item $e_i < 0$: Data point lies \textit{below} the line (model over-predicts).
+		\end{itemize}
+	\end{frame}
+	
+	% --- Section 3 ---
+	\section{Ordinary Least Squares (OLS)}
+	
+	% --- Slide 6: Finding the Best Line ---
+	\begin{frame}{How Do We Find the ``Best'' Line?}
+		\begin{itemize}
+			\item Why not simply minimise $\sum_{i=1}^n e_i$?
+			\begin{itemize}
+				\item Just like deviations from the mean in Week 01, positive and negative residuals cancel out!
+			\end{itemize}
+			\pause
+			\item \textbf{Ordinary Least Squares (OLS):} Choose $\hat{\beta}_0$ and $\hat{\beta}_1$ to minimise the \textbf{Sum of Squared Residuals (SSR)}:
+			\[
+			\text{SSR}(\hat{\beta}_0, \hat{\beta}_1) = \sum_{i=1}^{n} e_i^2 = \sum_{i=1}^{n} (y_i - \hat{\beta}_0 - \hat{\beta}_1 x_i)^2
+			\]
+			\pause
+			\item Differentiating with respect to $\hat{\beta}_0$ and $\hat{\beta}_1$ and setting to zero yields closed-form estimators!
+		\end{itemize}
+	\end{frame}
+	
+	% --- Slide 7: OLS Formulas ---
+	\begin{frame}{OLS Closed-Form Estimators}
+		Minimising $\text{SSR}$ gives the exact OLS formulas:
+		\[
+		\hat{\beta}_1 = \frac{\sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=1}^{n} (x_i - \bar{x})^2} = \frac{s_{xy}}{s_x^2} = r \cdot \frac{s_y}{s_x}
+		\]
+		\[
+		\hat{\beta}_0 = \bar{y} - \hat{\beta}_1 \bar{x}
+		\]
+		\begin{itemize}
+			\item \textbf{Key Geometric Properties:}
+			\begin{enumerate}
+				\item The OLS line always passes through the point of averages $(\bar{x}, \bar{y})$.
+				\item The residuals always sum to zero: $\sum_{i=1}^n e_i = 0$.
+			\end{enumerate}
+		\end{itemize}
+	\end{frame}
+	
+	% --- Section 4 ---
+	\section{Interpreting Parameters \& $R^2$}
+	
+	% --- Slide 8: Example in R ---
+	\begin{frame}[fragile]{Fitting a Model in R (\texttt{mtcars})}
+		\begin{lstlisting}[language=R]
+model <- lm(mpg \textasciitilde{} wt, data = mtcars)
+coef(model)
+\end{lstlisting}
+		\vspace{0.3cm}
+		Output gives $\hat{\beta}_0 \approx 37.29$ and $\hat{\beta}_1 \approx -5.34$:
+		\[
+		\widehat{\text{mpg}} = 37.29 - 5.34 \cdot \text{wt}
+		\]
+		\begin{itemize}
+			\item \textbf{Slope ($\hat{\beta}_1 = -5.34$):} For every additional $1{,}000\text{ lbs}$ in weight, expected fuel efficiency drops by $5.34\text{ mpg}$.
+			\item \textbf{Intercept ($\hat{\beta}_0 = 37.29$):} Expected fuel efficiency for a car weighing $0\text{ lbs}$ (mathematically necessary anchor, physically meaningless).
+		\end{itemize}
+	\end{frame}
+	
+	% --- Slide 9: Goodness of Fit ---
+	\begin{frame}{Goodness of Fit: Coefficient of Determination ($R^2$)}
+		How well does our line explain the variation in $y$?
+		\[
+		\underbrace{\sum_{i=1}^n (y_i - \bar{y})^2}_{\text{SST (Total)}} = \underbrace{\sum_{i=1}^n (\hat{y}_i - \bar{y})^2}_{\text{SSM (Model)}} + \underbrace{\sum_{i=1}^n (y_i - \hat{y}_i)^2}_{\text{SSR (Residual)}}
+		\]
+		\begin{itemize}
+			\item We define the \textbf{Coefficient of Determination}:
+			\[
+			R^2 = \frac{\text{SSM}}{\text{SST}} = 1 - \frac{\text{SSR}}{\text{SST}} \in [0, 1]
+			\]
+			\item In simple linear regression, \alert{$R^2 = r^2$} (Pearson's correlation).
+			\item For \texttt{mpg \textasciitilde{} wt}, $R^2 \approx 0.753$: weight explains \textbf{75.3\%} of the variance in fuel efficiency.
+		\end{itemize}
+	\end{frame}
+	
+	% --- Section 5 ---
+	\section{Caution: Extrapolation \& Diagnostics}
+	
+	% --- Slide 10: Practical Caveats ---
+	\begin{frame}{Two Golden Rules Before Trusting a Model}
+		\begin{enumerate}
+			\item \textbf{Beware of Extrapolation:}
+			\begin{itemize}
+				\item Only predict within the observed range of $x$ (in \texttt{mtcars}, $\text{wt} \in [1.51, 5.42]$).
+				\item Predicting for $\text{wt} = 10$ gives $\widehat{\text{mpg}} = 37.29 - 53.4 = -16.1\text{ mpg}$!
+			\end{itemize}
+			\pause
+			\item \textbf{Always Inspect Residual Plots ($e_i$ vs. $\hat{y}_i$):}
+			\begin{itemize}
+				\item A high $R^2$ does \textbf{not} guarantee a straight line is the true shape.
+				\item Residuals should look like random cloud noise around $0$—any clear U-shape or funnel indicates non-linearity or unequal variance.
+			\end{itemize}
+		\end{enumerate}
+	\end{frame}
+
+	
+\end{document}
