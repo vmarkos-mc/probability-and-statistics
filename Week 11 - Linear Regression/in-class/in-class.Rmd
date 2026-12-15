@@ -1,0 +1,48 @@
+---
+title: "in-class"
+author: "V. Markos"
+date: "2026-12-15"
+output: html_document
+---
+
+# A note on correlations
+
+Consider mtcars again:
+
+```{r}
+plot(mtcars$wt, mtcars$mpg, main='MPG vs car weight', xlab = 'Car weight (1000 lbs)', ylab = 'Miles / gallon')
+```
+
+We can quantify this correlations (i.e., the tendency of two variables to change together):
+
+```{r}
+cor(mtcars$wt, mtcars$mpg)
+```
+
+We can also add here a regression line:
+
+```{r}
+mpg_wt <- lm(mpg ~ wt, data = mtcars)
+print(mpg_wt)
+```
+So, the model is:
+
+$$mpg = 37.285 - 5.344 wt$$
+
+We can also draw it:
+
+```{r}
+plot(mtcars$wt, mtcars$mpg, main='MPG vs car weight', xlab = 'Car weight (1000 lbs)', ylab = 'Miles / gallon')
+abline(mpg_wt, col='red')
+```
+
+
+
+
+
+
+
+
+
+
+
